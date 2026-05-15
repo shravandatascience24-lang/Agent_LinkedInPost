@@ -1,0 +1,514 @@
+{
+  "name": "19. Create Viral LinkedIn Content with O3 & GPT-4.1-mini Multi-Agent Team",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "af6bf5b1-681a-4205-abcb-c01eabd70d5f",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        1984,
+        592
+      ],
+      "webhookId": "linkedin-webhook-id",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b3c69329-24ef-46e1-a4e0-aa361dad4f8b",
+      "name": "Content Director Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        2208,
+        592
+      ],
+      "typeVersion": 2.1
+    },
+    {
+      "parameters": {},
+      "id": "d79c3590-b170-42b1-b42e-4059f6c04914",
+      "name": "Think",
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "position": [
+        2336,
+        912
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in LinkedIn copywriting, engagement hooks, viral content, and platform-specific messaging",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "9159bd04-30a8-4731-8813-773a9ca1090b",
+      "name": "LinkedIn Copywriter",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        2608,
+        1312
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in industry expertise, thought leadership content, and technical accuracy across various domains",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "52201cdd-c21e-470e-aa35-3497b2f20256",
+      "name": "Domain Expert",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        3568,
+        704
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in grammar checking, style editing, clarity improvement, and professional tone refinement",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "e0c1fad3-29d2-4e64-809d-f2c7ded5bc44",
+      "name": "Proofreader & Editor",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        3008,
+        1104
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in LinkedIn engagement tactics, hashtag strategies, posting optimization, and audience growth",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "c4a55da8-bbec-4363-b2f0-d92e8c405b15",
+      "name": "Engagement Strategist",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        3520,
+        1328
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in visual content planning, carousel designs, infographic concepts, and LinkedIn visual best practices",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "0333a6e8-8487-4d6d-8150-abfda96bc50b",
+      "name": "Visual Content Strategist",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        3104,
+        384
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in LinkedIn analytics, content performance tracking, audience insights, and optimization recommendations",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "a089afa0-251a-422d-932f-f94163c8a550",
+      "name": "Content Performance Analyst",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        3504,
+        144
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "o3",
+          "cachedResultName": "o3"
+        },
+        "options": {}
+      },
+      "id": "6f28c544-2eb3-4711-a9c6-4861f69cad77",
+      "name": "OpenAI Chat Model Director",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        2176,
+        912
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "CZzNGsMQeFLt3JST",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "id": "3a58c9b5-4257-4cad-827c-895e51e31a33",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        2640,
+        1776
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "CZzNGsMQeFLt3JST",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "id": "298b2391-5aea-4d7b-8719-710554a43234",
+      "name": "OpenAI Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        3536,
+        912
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "CZzNGsMQeFLt3JST",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "id": "d9daf208-1c6f-422c-996e-06674127c0aa",
+      "name": "OpenAI Chat Model3",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        2992,
+        1344
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "CZzNGsMQeFLt3JST",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "id": "2ecba1aa-24f8-4dbd-a984-e8d378b5e6f0",
+      "name": "OpenAI Chat Model4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        3504,
+        1552
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "CZzNGsMQeFLt3JST",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "id": "ac8851fe-3c9a-409f-9a3e-fa0e613e088e",
+      "name": "OpenAI Chat Model5",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        3072,
+        640
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "CZzNGsMQeFLt3JST",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "id": "8609bcce-4b2b-464f-b05c-ecbc20b62ab8",
+      "name": "OpenAI Chat Model6",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        3536,
+        464
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "CZzNGsMQeFLt3JST",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "=======================================\n            WORKFLOW ASSISTANCE\n=======================================\nFor any questions or support, please contact:\n    Yaron@nofluff.online\n\nExplore more tips and tutorials here:\n   - YouTube: https://www.youtube.com/@YaronBeen/videos\n   - LinkedIn: https://www.linkedin.com/in/yaronbeen/\n=======================================\n",
+        "height": 320,
+        "width": 1300,
+        "color": 4
+      },
+      "id": "c099f77e-7d09-4a24-abcb-c416a3159008",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# 📌 Create Viral LinkedIn Content with O3 & GPT-4.1-mini Multi-Agent Team\n\nThis n8n workflow is a **multi-agent LinkedIn content factory**.\nAt its heart is the **Content Director Agent** (O3 model), who acts as the project manager. It listens for LinkedIn chat messages, analyzes them, and coordinates a team of AI specialists (all powered by GPT-4.1-mini) to produce viral, engaging, and optimized LinkedIn content.\n\n---\n\n## 🟢 Section 1 – Workflow Entry & Strategy Layer\n\n**Nodes:**\n\n* 🔔 **When chat message received** → Captures LinkedIn requests (your idea, draft, or prompt).\n* 🧠 **Content Director Agent** (O3) → Acts as the leader, deciding how the content should be structured and which specialists to call.\n* 💡 **Think Node** → Helps the Director brainstorm and evaluate possible approaches before delegating.\n* 🤖 **OpenAI Chat Model Director (O3)** → The Director’s brain, providing strategic-level thinking.\n\n✅ **Beginner-friendly benefit:** This section is like the “command center.” Any LinkedIn content request starts here and gets transformed into a clear, strategic plan before moving to specialists.\n\n---\n\n## ✍️ Section 2 – Content Creation Specialists\n\n**Nodes:**\n\n* ✍️ **LinkedIn Copywriter** → Creates viral hooks, compelling posts, and platform-friendly messaging.\n* 🎓 **Domain Expert** → Ensures technical accuracy and industry authority in the post.\n* 📝 **Proofreader & Editor** → Polishes content for grammar, tone, and style.\n\nEach agent connects to its own **GPT-4.1-mini model** for cost-efficient, specialized output.\n\n✅ **Beginner-friendly benefit:** This section is like your **content writing team**—from drafting, to adding expertise, to polishing for professional LinkedIn standards.\n\n---\n\n## 🚀 Section 3 – Engagement & Optimization Specialists\n\n**Nodes:**\n\n* 🚀 **Engagement Strategist** → Crafts hashtags, posting times, and audience growth strategies.\n* 🎨 **Visual Content Strategist** → Designs carousels, infographics, and visual ideas.\n* 📊 **Content Performance Analyst** → Tracks analytics, measures performance, and suggests improvements.\n\nEach of these also relies on **GPT-4.1-mini**, keeping cost low while delivering specialized insights.\n\n✅ **Beginner-friendly benefit:** This section is like your **growth & marketing team**—they ensure your content doesn’t just look good but also **performs well and reaches the right audience**.\n\n---\n\n## 📊 Summary Table\n\n| Section                      | Key Nodes                              | Role                 | Beginner Benefit                        |\n| ---------------------------- | -------------------------------------- | -------------------- | --------------------------------------- |\n| 🟢 Entry & Strategy          | Trigger, Director, Think, O3 Model     | Strategy & planning  | Turns your idea into a clear strategy   |\n| ✍️ Content Creation          | Copywriter, Domain Expert, Proofreader | Writing & refinement | Produces expert-level, polished content |\n| 🚀 Engagement & Optimization | Engagement, Visuals, Analytics         | Growth & performance | Maximizes reach, visuals, and results   |\n\n---\n\n## 🌟 Why This Workflow Rocks\n\n* **All-in-one content team** → Strategy + Writing + Optimization\n* **Low cost** → O3 only for strategy, GPT-4.1-mini for specialists\n* **Parallel agents** → Work simultaneously for faster results\n* **Scalable** → Reusable for any LinkedIn content need\n\n---\n\n👉 Even a beginner can use this workflow: just **send a LinkedIn content idea** (e.g., *“Write a post on AI in finance”*), and your **AI team handles the rest—writing, polishing, visuals, and engagement tactics**.\n\n---",
+        "height": 1774,
+        "width": 1289,
+        "color": 4
+      },
+      "id": "bb67a7c7-0eb1-4fcd-b229-997fd51b954f",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        336
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Domain Expert": {
+      "ai_tool": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LinkedIn Copywriter",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Domain Expert",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Proofreader & Editor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Engagement Strategist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Visual Content Strategist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content Performance Analyst",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn Copywriter": {
+      "ai_tool": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proofreader & Editor": {
+      "ai_tool": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Engagement Strategist": {
+      "ai_tool": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Visual Content Strategist": {
+      "ai_tool": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model Director": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Performance Analyst": {
+      "ai_tool": [
+        [
+          {
+            "node": "Content Director Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b6a9305a-21dc-4a1e-9a4b-0115ea26b7c0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8f116ed2d369bce95e6e2e7392cd5ac82b86d77e301f58d48f5cafa2fb8345fc"
+  },
+  "id": "kJqZBh5NX5wAimRz",
+  "tags": []
+}
